@@ -51,6 +51,7 @@
         (won ? 'You acted early and didn’t overreact.' : 'It’s like a shower with a slow tap: turn it too far and you scald, then freeze.');
     }
     $('#bank-news').textContent = news;
+    if (over === 'Steady hands') celebrate($('#bank-news'));
     draw();
   }
 
@@ -74,15 +75,15 @@
     if (Math.abs(yi - yr) < 18) { const m = (yi + yr) / 2, up = yi <= yr ? -9 : 9; yi = m + up; yr = m - up; }
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.style.height = H + 'px';
-    svg.innerHTML = `<rect x="${L}" y="${y(6)}" width="${W - L - R}" height="${y(2) - y(6)}" fill="#cfeee6"/>
+    svg.innerHTML = `<rect x="${L}" y="${y(6)}" width="${W - L - R}" height="${y(2) - y(6)}" fill="#dcf5ee"/>
       <text x="${W - R - 8}" y="${y(2) - 8}" text-anchor="end">Safe zone, 2 to 6%</text>
       ${[0, 4, 8, 12].map(v => `<path class="grid" d="M${L} ${y(v)}H${W - R}"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v}%</text>`).join('')}
       ${[0, 3, 6, 9, 12].map(q => `<text x="${x(q)}" y="${H - 8}" text-anchor="middle">${q ? 'Q' + q : 'Start'}</text>`).join('')}
-      <path d="${line('rate')}" fill="none" stroke="#0b5453" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-      <path d="${line('inflation')}" fill="none" stroke="#e8336d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="${x(now)}" cy="${y(s.rate)}" r="5" fill="#0b5453"/><circle cx="${x(now)}" cy="${y(s.inflation)}" r="8" fill="#e8336d" stroke="#fff" stroke-width="3"/>
-      <text class="strong" x="${x(now) + 13}" y="${yi + 5}" style="fill:#c01f55">Inflation</text>
-      <text class="strong" x="${x(now) + 13}" y="${yr + 5}" style="fill:#0b5453">Rate</text>`;
+      <path d="${line('rate')}" fill="none" stroke="#2a2466" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="${line('inflation')}" fill="none" stroke="#ff5d73" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(now)}" cy="${y(s.rate)}" r="5" fill="#2a2466"/><circle cx="${x(now)}" cy="${y(s.inflation)}" r="8" fill="#ff5d73" stroke="#fff" stroke-width="3"/>
+      <text class="strong" x="${x(now) + 13}" y="${yi + 5}" style="fill:#d42f50">Inflation</text>
+      <text class="strong" x="${x(now) + 13}" y="${yr + 5}" style="fill:#2a2466">Rate</text>`;
     svg.setAttribute('aria-label', `Chart. Quarter ${s.quarter}: inflation ${s.inflation.toFixed(1)}%, interest rate ${s.rate}%.`);
   }
 

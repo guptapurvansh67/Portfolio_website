@@ -27,6 +27,7 @@
     totals[0] += me; totals[1] += them;
     if (mine.length === 10) {
       $('#war-news').textContent = `Your rival was the ${rival}: it ${RIVALS[rival].about}. You made ₹${totals[0]}. Two stalls that trust each other all game make ₹600 each.`;
+      if (totals[0] >= 500) celebrate($('#war-news'));
     } else {
       $('#war-news').textContent = {
         'high-high': 'You both kept prices high. ₹60 each.',

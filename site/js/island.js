@@ -111,6 +111,7 @@
         s.day++;
       }
       sheet.hidden = false;
+      if (won) celebrate(sheet);
       $('[data-next]', sheet).addEventListener('click', () => {
         if (lost || won) start();
         else plan.build = Math.min(plan.build, maxBuild()); // keep yesterday's plan as a starting point

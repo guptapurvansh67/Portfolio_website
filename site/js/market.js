@@ -23,7 +23,7 @@
   // ---------- The stall picture ----------
   const scene = $('#scene');
   const SKIN = ['#8a5a3b', '#a9714b', '#6f452c', '#c08a60'];
-  const CLOTHES = ['#e8336d', '#0b5453', '#ffffff', '#2f6fb0', '#8e2f5c', '#3fa35b', '#f3643b'];
+  const CLOTHES = ['#ff5d73', '#2a2466', '#ffffff', '#2f6fb0', '#8e2f5c', '#3fa35b', '#f3643b'];
   const PEOPLE = 13, CRATES = 9;
 
   const mango = (x, y, i) =>
@@ -52,7 +52,7 @@
       <path d="M-13 0v-46h11V0zM3 0v-46h11V0z" fill="${i % 2 ? '#22323f' : '#5a3a2a'}"/>
       ${long ? `<path d="M-19-140q0-25 20-25t20 25l4 34h-48z" fill="${dark}"/>` : ''}
       <path d="M-22-34q-2-52 5-70 6-12 18-12t18 12q7 18 5 70z" fill="${cloth}"/>
-      <path d="M8-34q10-38 4-80 5 3 7 10 7 18 5 70z" fill="#06292b" opacity=".16"/>
+      <path d="M8-34q10-38 4-80 5 3 7 10 7 18 5 70z" fill="#14122b" opacity=".16"/>
       <rect x="-6" y="-124" width="13" height="14" fill="${skin}"/>
       <ellipse cx="0" cy="-138" rx="17" ry="19" fill="${skin}"/>
       <path d="M-18-139q-3-22 18-22t18 20q-8-9-18-9-13 0-18 11z" fill="${dark}"/>
@@ -91,7 +91,7 @@
     let awning = '';
     for (let i = 0; i < n; i++) {
       const x = ax + i * stripe, inset = v => ax + 22 + (v - ax) * (n * stripe - 44) / (n * stripe);
-      awning += `<path d="M${inset(x)} 52H${inset(x + stripe)}L${x + stripe} 108q0 18-15 18t-15-18z" fill="${i % 2 ? '#fff' : '#e8336d'}"/>`;
+      awning += `<path d="M${inset(x)} 52H${inset(x + stripe)}L${x + stripe} 108q0 18-15 18t-15-18z" fill="${i % 2 ? '#fff' : '#ff5d73'}"/>`;
     }
 
     let crates = '';
@@ -105,17 +105,18 @@
     for (let i = PEOPLE - 1; i >= 0; i--) people += person(i);
 
     scene.innerHTML = `
-      <circle cx="${small ? 440 : 900}" cy="130" r="${small ? 92 : 118}" fill="#ffe28a"/>
-      <g fill="#f4ad1c">${roofs}</g>
-      <rect x="-900" y="328" width="${W + 1800}" height="80" fill="#0b5453"/>
-      <rect x="-900" y="328" width="${W + 1800}" height="7" fill="#15716d"/>
-      <path d="M${x0 + 4} 100h${stallW - 8}v278h-${stallW - 8}z" fill="#073b3d"/>
+      <circle cx="${small ? 440 : 900}" cy="150" r="${small ? 150 : 190}" fill="#ffd27a" opacity=".22"/>
+      <circle cx="${small ? 440 : 900}" cy="150" r="${small ? 92 : 118}" fill="#ffd27a"/>
+      <g fill="#3b2f9e" opacity=".55">${roofs}</g>
+      <rect x="-900" y="328" width="${W + 1800}" height="80" fill="#2a2466"/>
+      <rect x="-900" y="328" width="${W + 1800}" height="7" fill="#3a3290"/>
+      <path d="M${x0 + 4} 100h${stallW - 8}v278h-${stallW - 8}z" fill="#16123a"/>
       <g><path d="M${vx - 42} 290q-4-90 42-94 46 4 42 94v88h-84z" fill="#3fa35b"/>
-        <path d="M${vx + 14} 198q32 12 28 92v88h-18v-88q2-60-10-92z" fill="#06292b" opacity=".18"/>
+        <path d="M${vx + 14} 198q32 12 28 92v88h-18v-88q2-60-10-92z" fill="#14122b" opacity=".18"/>
         <rect x="${vx - 8}" y="184" width="16" height="18" fill="#a9714b"/>
         <ellipse cx="${vx}" cy="168" rx="21" ry="23" fill="#a9714b"/>
         <path d="M${vx - 25} 160q-2-28 25-28t25 28q-25-11-50 0z" fill="#fff"/>
-        <path d="M${vx - 25} 160q25-11 50 0l1 6q-26-10-52 0z" fill="#e8336d"/>
+        <path d="M${vx - 25} 160q25-11 50 0l1 6q-26-10-52 0z" fill="#ff5d73"/>
         <circle cx="${vx - 7}" cy="168" r="2.4" fill="#231815"/><circle cx="${vx + 8}" cy="168" r="2.4" fill="#231815"/>
         <path d="M${vx - 13} 173q5 7 13 2 8 5 13-2" stroke="#231815" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${vx - 5} 182q5 4 10 0" stroke="#231815" stroke-width="2" fill="none" stroke-linecap="round"/></g>
       <path d="M${x0} 100v280M${x0 + stallW} 100v280" stroke="#7d3f18" stroke-width="9"/>
@@ -123,9 +124,9 @@
       ${awning}
       <g><path d="M${x0 + stallW} 84h${sign - x0 - stallW + 40}M${sign - 30} 84v18M${sign + 30} 84v18" stroke="#7d3f18" stroke-width="5" fill="none"/>
         <g class="sign"><rect x="${sign - 56}" y="100" width="112" height="76" rx="6" fill="#fff"/>
-        <rect x="${sign - 51}" y="105" width="102" height="66" rx="3" fill="none" stroke="#e8336d" stroke-width="3"/>
-        <text id="sign-price" x="${sign}" y="146" text-anchor="middle" font-size="38" font-weight="800" fill="#06292b"></text>
-        <text x="${sign}" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="#06292b">each</text></g></g>
+        <rect x="${sign - 51}" y="105" width="102" height="66" rx="3" fill="none" stroke="#ff5d73" stroke-width="3"/>
+        <text id="sign-price" x="${sign}" y="146" text-anchor="middle" font-size="38" font-weight="800" fill="#14122b"></text>
+        <text x="${sign}" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="#14122b">each</text></g></g>
       <g id="queue">${people}</g>`;
     drawScene();
   }
@@ -187,14 +188,14 @@
       <text x="${W - R}" y="${H - 6}" text-anchor="end" class="strong">Number of mangoes</text>
       ${n.a !== 100 ? `<path class="ghost" d="${demandLine(100)}"/>` : ''}
       ${n.c !== 10 ? `<path class="ghost" d="${supplyLine(10)}"/>` : ''}
-      <path d="${demandLine(n.a)}" stroke="#e8336d" stroke-width="5" stroke-linecap="round"/>
-      <path d="${supplyLine(n.c)}" stroke="#0b5453" stroke-width="5" stroke-linecap="round"/>
-      <text x="${x(demand(3)) + 10}" y="${y(3) - 8}" class="strong" style="fill:#c01f55" ${demand(3) > 105 ? `text-anchor="end" dx="-24"` : ''}>Demand</text>
-      <text x="${x(supply(62)) + 12}" y="${y(62) + 6}" class="strong" style="fill:#0b5453">Supply</text>
-      <path d="M${L} ${y(price)}H${W - R}" stroke="#06292b" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
-      ${qd !== qs ? `<path d="M${x(Math.min(qd, qs))} ${y(price)}H${x(Math.max(qd, qs))}" stroke="${short ? '#e8336d' : '#f08a1d'}" stroke-width="12" opacity=".45"/>` : ''}
-      <circle cx="${x(qStar)}" cy="${y(pStar)}" r="10" fill="#ffc629" stroke="#06292b" stroke-width="3"/>
-      <g class="handle" transform="translate(${W - R - 30} ${y(price)})"><rect x="-30" y="-17" width="60" height="34" rx="17" fill="#06292b"/><text text-anchor="middle" y="6" style="fill:#fff" class="strong">₹${price}</text></g>`;
+      <path d="${demandLine(n.a)}" stroke="#ff5d73" stroke-width="5" stroke-linecap="round"/>
+      <path d="${supplyLine(n.c)}" stroke="#2a2466" stroke-width="5" stroke-linecap="round"/>
+      <text x="${x(demand(3)) + 10}" y="${y(3) - 8}" class="strong" style="fill:#d42f50" ${demand(3) > 105 ? `text-anchor="end" dx="-24"` : ''}>Demand</text>
+      <text x="${x(supply(62)) + 12}" y="${y(62) + 6}" class="strong" style="fill:#2a2466">Supply</text>
+      <path d="M${L} ${y(price)}H${W - R}" stroke="#14122b" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+      ${qd !== qs ? `<path d="M${x(Math.min(qd, qs))} ${y(price)}H${x(Math.max(qd, qs))}" stroke="${short ? '#ff5d73' : '#f08a1d'}" stroke-width="12" opacity=".45"/>` : ''}
+      <circle cx="${x(qStar)}" cy="${y(pStar)}" r="10" fill="#ffb238" stroke="#14122b" stroke-width="3"/>
+      <g class="handle" transform="translate(${W - R - 30} ${y(price)})"><rect x="-30" y="-17" width="60" height="34" rx="17" fill="#14122b"/><text text-anchor="middle" y="6" style="fill:#fff" class="strong">₹${price}</text></g>`;
   }
 
   // Drag up and down on the chart to change the price.
@@ -208,8 +209,13 @@
 
   // ---------- Putting it together ----------
   const sliders = $$('[data-price]');
+  let wasBalanced = false;
   function update() {
     const [title, text] = verdict();
+    // A little party the moment you find the balance price.
+    const balanced = demand(price) === supply(price);
+    if (balanced && !wasBalanced) $$('[data-verdict]').forEach(v => celebrate(v));
+    wasBalanced = balanced;
     for (const s of sliders) {
       s.value = price;
       s.style.setProperty('--fill', (price - MIN) / (MAX - MIN) * 100 + '%');
