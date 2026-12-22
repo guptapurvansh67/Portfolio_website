@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Purvansh Gupta: economics and EconPlay",
+  "scripts": {
+    "dev": "vite site --open"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

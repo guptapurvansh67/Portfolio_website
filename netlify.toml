@@ -1,0 +1,5 @@
+# The site is plain HTML, CSS and JavaScript, so there is nothing to build:
+# Netlify just serves the "site" folder.
+[build]
+  publish = "site"
+  command = "echo 'Nothing to build'"

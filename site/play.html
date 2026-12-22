@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play | Purvansh Gupta</title>
+  <meta name="description" content="Three economics games to play in your browser: survive an island, run a central bank and win a price war.">
+  <meta property="og:title" content="Play | Purvansh Gupta">
+  <meta property="og:description" content="Three economics games to play in your browser: survive an island, run a central bank and win a price war.">
+  <meta name="theme-color" content="#ffc629">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="36" height="36">Purvansh Gupta</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="app.html">EconPlay</a>
+      <a href="play.html" aria-current=page>Play</a>
+      <a href="ideas.html">Ideas</a>
+    </nav>
+  </header>
+
+  <main id="main">
+<section class="page-head"><div class="wrap">
+      <h1>Pick a problem</h1>
+      <p class="lead">Three short games that run on real economics. Nothing to install, and nothing is saved.</p>
+      <nav class="jump" aria-label="Games"><a href="#island">Island Choices</a><a href="#bank">Central Bank</a><a href="#war">Price War</a></nav>
+    </div></section>
+
+    <section class="band teal" id="island">
+      <div class="wrap play-island">
+        <div class="copy">
+          <h2>Island Choices</h2>
+          <p class="lead">Survive seven days until the ship comes. You have ten hours a day, and you can’t do everything.</p>
+          <ul class="tips">
+            <li>You eat 6 food and drink 6 water every night.</li>
+            <li>Storms ruin your supplies until your shelter reaches 3.</li>
+            <li>Building needs wood. Wood you gather today can be used today.</li>
+          </ul>
+          <p><b>The idea:</b> opportunity cost. The price of anything is the best thing you gave up to get it.</p>
+        </div>
+        <div class="phone"><div data-island></div></div>
+      </div>
+    </section>
+
+    <section class="band on-light" id="bank">
+      <div class="wrap" id="bank-game">
+        <div class="head"><h2>Central Bank Challenge</h2>
+          <p class="lead">Prices are rising too fast. Your only tool is the interest rate, and each change takes a quarter to work. Finish the last year with average inflation between 2% and 6%.</p></div>
+        <dl class="gauges">
+          <div><dt>Inflation</dt><dd id="b-inf"></dd></div><div><dt>Unemployment</dt><dd id="b-une"></dd></div>
+          <div><dt>Growth</dt><dd id="b-gro"></dd></div><div><dt>Quarter</dt><dd id="b-q"></dd></div>
+        </dl>
+        <div class="bank">
+          <div><svg id="bank-chart" class="chart" role="img"></svg></div>
+          <div class="side">
+            <p class="news" id="bank-news" role="status"></p>
+            <label class="slide" for="rate"><span>Interest rate <output id="rate-out" for="rate"></output></span>
+              <input type="range" id="rate" min="0" max="15" step="0.25" value="6"></label>
+            <button class="btn" type="button" id="bank-next"></button>
+            <p>A higher rate cools spending and slows price rises, but push too hard and people lose their jobs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band pink-bg" id="war">
+      <div class="wrap">
+        <div class="head"><h2>Price War</h2>
+          <p class="lead">Ten rounds against a rival whose plan you don’t know. Keep your price high and hope, or cut it and grab their customers?</p></div>
+        <div class="war">
+          <div>
+            <p class="score-line"><span>You</span><b id="me-total"></b></p><ol class="log" id="me-log" aria-label="Your moves"></ol>
+            <p class="score-line"><span>Rival</span><b id="them-total"></b></p><ol class="log" id="them-log" aria-label="Rival’s moves"></ol>
+            <p class="news" id="war-news" role="status"></p>
+          </div>
+          <div class="side">
+            <p class="score-line"><b id="war-round"></b></p>
+            <div class="row"><button class="btn mango" type="button" data-move="high">Price high</button><button class="btn" type="button" data-move="low">Price low</button><button class="btn mango" type="button" id="war-again" hidden>Play again</button></div>
+            <table class="payoff"><caption class="formula" style="text-align:left;padding:8px 4px">Profit each round</caption>
+              <tr><td style="background:none"></td><th scope="col">Rival high</th><th scope="col">Rival low</th></tr>
+              <tr><th scope="row">You high</th><td data-cell="high-high"><b>₹60</b>rival ₹60</td><td data-cell="high-low"><b>₹10</b>rival ₹80</td></tr>
+              <tr><th scope="row">You low</th><td data-cell="low-high"><b>₹80</b>rival ₹10</td><td data-cell="low-low"><b>₹30</b>rival ₹30</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Purvansh Gupta</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+      <a href="app.html">EconPlay</a>
+      <a href="play.html">Play</a>
+      <a href="ideas.html">Ideas</a>
+      </nav>
+      <div data-contact hidden></div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/bank.js"></script>
+  <script src="js/pricewar.js"></script>
+</body>
+</html>
