@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Play | Purvansh Gupta</title>
-  <meta name="description" content="Three economics games to play in your browser: survive an island, run a central bank and win a price war.">
+  <meta name="description" content="Six economics games to play in your browser: survive an island, run a juice stall, trade between islands, run a central bank, win a price war and plan a factory.">
   <meta property="og:title" content="Play | Purvansh Gupta">
-  <meta property="og:description" content="Three economics games to play in your browser: survive an island, run a central bank and win a price war.">
+  <meta property="og:description" content="Six economics games to play in your browser: survive an island, run a juice stall, trade between islands, run a central bank, win a price war and plan a factory.">
   <meta name="theme-color" content="#ffb238">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +30,8 @@
   <main id="main">
 <section class="page-head"><div class="wrap">
       <h1>Pick a problem</h1>
-      <p class="lead">Three short games that run on real economics. Nothing to install, and nothing is saved.</p>
-      <nav class="jump" aria-label="Games"><a href="#island">Island Choices</a><a href="#bank">Central Bank</a><a href="#war">Price War</a></nav>
+      <p class="lead">Six short games that run on real economics. Nothing to install, and nothing is saved.</p>
+      <nav class="jump" aria-label="Games"><a href="#island">Island Choices</a><a href="#stall">Startup Stall</a><a href="#trade">Two-Island Trade</a><a href="#bank">Central Bank</a><a href="#war">Price War</a><a href="#factory">Factory Flow</a></nav>
     </div></section>
 
     <section class="band teal" id="island">
@@ -47,6 +47,54 @@
           <p><b>The idea:</b> opportunity cost. The price of anything is the best thing you gave up to get it.</p>
         </div>
         <div class="phone"><div data-island></div></div>
+      </div>
+    </section>
+
+    <section class="band on-light" id="stall">
+      <div class="wrap" id="stall-game">
+        <div class="head"><h2>Startup Stall</h2>
+          <p class="lead">Run a juice stand for 15 days. Each morning, read the forecast, set a price and decide how many cups to make. Rent is due every night, so don’t run out of cash.</p></div>
+        <dl class="gauges">
+          <div><dt>Cash</dt><dd id="s-cash"></dd></div><div><dt>Day</dt><dd id="s-day"></dd></div>
+          <div><dt>Forecast</dt><dd id="s-forecast"></dd></div><div><dt>Break-even</dt><dd id="s-even"></dd></div>
+        </dl>
+        <div class="bank">
+          <div><svg id="stall-chart" class="chart" role="img"></svg>
+            <p class="chart-note">About 50 people walk past on a sunny day, 30 when it’s cloudy and 12 in the rain. The higher your price, the fewer of them buy, and nobody pays ₹60. Forecasts are right 7 times in 10. Unsold cups go to waste.</p></div>
+          <div class="side">
+            <p class="news" id="stall-news" role="status"></p>
+            <label class="slide" for="s-price"><span>Price of a cup <output id="s-price-out" for="s-price"></output></span>
+              <input type="range" id="s-price" min="15" max="60" step="1" value="30"></label>
+            <label class="slide" for="s-cups"><span>Cups to make <output id="s-cups-out" for="s-cups"></output></span>
+              <input type="range" id="s-cups" min="0" max="66" step="1" value="25"></label>
+            <p id="s-plan"></p>
+            <button class="btn" type="button" id="stall-next"></button>
+            <p><b>The idea:</b> break-even. Rent is a fixed cost: you pay it whether you sell one cup or a hundred.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band teal" id="trade">
+      <div class="wrap">
+        <div class="head"><h2>Two-Island Trade</h2>
+          <p class="lead">Big Island is better at catching fish <em>and</em> at gathering coconuts. On their own, each island spends half its 10 hours on each. Can you make both islands end up with more of everything?</p></div>
+        <div class="trade">
+          <article class="isle on-light" data-isle="big"></article>
+          <div class="trade-mid">
+            <div class="swap">
+              <p><span>Small Island sends</span><b id="t-send"></b></p>
+              <p><span>Big Island pays</span><b id="t-get"></b></p>
+            </div>
+            <label class="slide" for="t-coco"><span>Coconuts traded <output id="t-coco-out" for="t-coco"></output></span>
+              <input type="range" id="t-coco" min="0" max="10" step="1" value="0"></label>
+            <label class="slide" for="t-rate"><span>Fish for each coconut <output id="t-rate-out" for="t-rate"></output></span>
+              <input type="range" id="t-rate" min="0.25" max="3" step="0.25" value="1"></label>
+            <p class="news" id="trade-news" role="status"></p>
+            <p><b>The idea:</b> comparative advantage. What matters is not who is best, but who gives up less.</p>
+          </div>
+          <article class="isle on-light" data-isle="small"></article>
+        </div>
       </div>
     </section>
 
@@ -93,6 +141,26 @@
         </div>
       </div>
     </section>
+    <section class="band on-light" id="factory">
+      <div class="wrap" id="factory-game">
+        <div class="head"><h2>Factory Flow</h2>
+          <p class="lead">You have ₹1,200 a day to run a toy factory. Hire workers and rent machines to make as many toys as you can. Each extra worker helps a little less than the one before.</p></div>
+        <dl class="gauges">
+          <div><dt>Toys a day</dt><dd id="f-out"></dd></div><div><dt>Spent of ₹1,200</dt><dd id="f-spent"></dd></div>
+          <div><dt>Machine price</dt><dd id="f-mprice"></dd></div><div><dt>Order</dt><dd id="f-order"></dd></div>
+        </dl>
+        <div class="bank">
+          <div><svg id="factory-chart" class="chart" role="img"></svg></div>
+          <div class="side">
+            <p class="news" id="factory-news" role="status"></p>
+            <div class="plan factory-plan" id="factory-plan"></div>
+            <p class="formula">Toys = 10 × √(workers × machines)</p>
+            <button class="btn" type="button" id="factory-run"></button>
+            <p><b>The idea:</b> diminishing returns. Add more of one thing and each extra unit adds less, so balance pays.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -111,7 +179,10 @@
   <script src="js/config.js"></script>
   <script src="js/site.js"></script>
   <script src="js/island.js"></script>
+  <script src="js/stall.js"></script>
+  <script src="js/trade.js"></script>
   <script src="js/bank.js"></script>
   <script src="js/pricewar.js"></script>
+  <script src="js/factory.js"></script>
 </body>
 </html>

@@ -85,7 +85,7 @@ function celebrate(el) {
 
 // Things slide in as they scroll into view. Numbers count up, bars grow.
 {
-  const items = $$('.head, .games li, .turn li, .idea, .choices > div, .road li, .facts > div, .tips li, .gauges > div');
+  const items = $$('.head, .isle, .games li, .turn li, .idea, .choices > div, .road li, .facts > div, .tips li, .gauges > div');
   items.forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) % 8 * 70 + 'ms');

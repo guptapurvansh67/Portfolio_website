@@ -17,7 +17,7 @@ npm run dev     # opens http://localhost:5173 and reloads when you save
 | Text on each page | `site/index.html`, `app.html`, `play.html`, `ideas.html` |
 | Colours and layout | `site/css/style.css` (colours are at the top) |
 | Mango stall and chart | `site/js/market.js` |
-| Games | `site/js/island.js`, `bank.js`, `pricewar.js` |
+| Games | `site/js/island.js`, `stall.js`, `trade.js`, `bank.js`, `pricewar.js`, `factory.js` |
 
 The header and footer are repeated in all four HTML files, so change them in each one.
 
